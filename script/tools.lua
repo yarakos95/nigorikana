@@ -44,7 +44,7 @@ function tools.zvp_header(dir, tfm_prefix, zvp_name, CODESPACE, kogaki_scale_pro
     local CHARHT
     local CHARDP
     local FAMILY
-    FAMILY = string.upper(zvp_name .. " " .. dir)
+    FAMILY = string.upper(string.gsub(zvp_name .. " " .. dir, "[_-]", " "))
     if dir == "yoko" then
         dir = "-h"
         CHARHT = "0.88"
