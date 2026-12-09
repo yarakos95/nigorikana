@@ -1,0 +1,280 @@
+\ProvidesExplPackage{nigorikana}{}{}{}
+
+\bool_new:N \l__nigorikana_test_bool
+
+\keys_define:nn { nigorikana/config }
+    {
+        test .bool_set:N = \l__nigorikana_test_bool,
+        test .default:n  = { true },
+    }
+
+\keys_set:nn { nigorikana/config }
+    {
+        test = { false },
+    }
+\ProcessKeyOptions[ nigorikana/config ]
+
+
+\DeclareKanjiFamily { JY2 } { nigorikana    } {}
+\DeclareKanjiFamily { JT2 } { nigorikana    } {}
+\DeclareKanjiFamily { JY2 } { hannigorikana } {}
+\DeclareKanjiFamily { JT2 } { hannigorikana } {}
+\ifdefined\Cjascale
+    \DeclareFontShape
+        { JY2 } { nigorikana    } { m } { n }
+        { <-> s * [\Cjascale] nigorikana-h    } {}
+    \DeclareFontShape
+        { JT2 } { nigorikana    } { m } { n }
+        { <-> s * [\Cjascale] nigorikana-v    } {}
+    \DeclareFontShape
+        { JY2 } { hannigorikana } { m } { n }
+        { <-> s * [\Cjascale] hannigorikana-h } {}
+    \DeclareFontShape
+        { JT2 } { hannigorikana } { m } { n }
+        { <-> s * [\Cjascale] hannigorikana-v } {}
+\else
+    \DeclareFontShape
+        { JY2 } { nigorikana    } { m } { n }
+        { <-> nigorikana-h    } {}
+    \DeclareFontShape
+        { JT2 } { nigorikana    } { m } { n }
+        { <-> nigorikana-v    } {}
+    \DeclareFontShape
+        { JY2 } { hannigorikana } { m } { n }
+        { <-> hannigorikana-h } {}
+    \DeclareFontShape
+        { JT2 } { hannigorikana } { m } { n }
+        { <-> hannigorikana-v } {}
+\fi
+
+\DeclareRobustCommand { \nigorifamily    } { \kanjifamily { nigorikana    } \selectfont }
+\DeclareRobustCommand { \hannigorifamily } { \kanjifamily { hannigorikana } \selectfont }
+
+\def\nigoridefault    { nigorikana    }
+\def\hannigoridefault { hannigorikana }
+
+\cs_generate_variant:Nn \tl_set:Nn { Ne }
+\cs_generate_variant:Nn \int_set:Nn { Ne }
+\cs_generate_variant:Nn \int_step_inline:nn { Vn }
+
+\regex_new:N \l__nigorikana_nigori_hiragana_regex
+\regex_new:N \l__nigorikana_nigori_katakana_regex
+\regex_new:N \l__nigorikana_hannigori_hiragana_regex
+\regex_new:N \l__nigorikana_hannigori_katakana_regex
+\int_new:N \l__nigorikana_char_int
+
+\regex_set:Nn \l__nigorikana_nigori_hiragana_regex    { [ゔがぎぐげござじずぜぞだぢづでどばびぶべぼ] }
+\regex_set:Nn \l__nigorikana_nigori_katakana_regex    { [ヴガギグゲゴザジズゼゾダヂヅデドバビブベボ] }
+\regex_set:Nn \l__nigorikana_hannigori_hiragana_regex { [ぱぴぷぺぽ] }
+\regex_set:Nn \l__nigorikana_hannigori_katakana_regex { [パピプペポ] }
+
+
+\cs_new_protected:Npn \__nigorikana_avoid_nigori_hiragana:nn #1#2
+    {
+        \int_set:Ne \l__nigorikana_char_int { \tl_count:n { #1 } }
+        \l__nigorikana_char_int
+        % \int_step_inline:Vn \l__nigorikana_char_int
+        %     {
+        %         \tl_set:Ne \l_tmpa_tl { \tl_range:nnn { #1 } { ##1 } { ##1 } }
+        %         \tl_if_regex_match:nVT #2 \l_tmpa_tl
+        %             {
+        %                 \exp_args:Ne \symbol{ "\int_to_Hex:n { \int_eval:n { `\l_tmpa_tl - 1 } } }
+        %             }
+        %     }
+    }
+\cs_generate_variant:Nn \__nigorikana_avoid_nigori_hiragana:nn { nV }
+
+\NewDocumentCommand{\nigorinuki}{m}
+    {
+        \__nigorikana_avoid_nigori_hiragana:nV { #1 } \l__nigorikana_nigori_hiragana_regex
+    }
+
+%% Unicode に存在する文字の場合はそれを使うようにするか？
+\NewDocumentCommand { \nigorikana } { s m }
+    {
+        \IfBooleanTF{#1}
+            { \cs_new_eq:NN \__nigorikana: \nigorifamily }
+            { \cs_new_eq:NN \__nigorikana: \hannigorifamily }
+        { \__nigorikana: #2 }
+    }
+
+\bool_if:NT \l__nigorikana_test_bool
+    {
+        \RequirePackage{tikz}
+        \RequirePackage{xcolor}
+        \definecolor{b_cyan}{rgb}{0.70, 0.92, 0.98}
+        \RequirePackage{plext}
+        \RequirePackage{array}
+        \RequirePackage{collcell}
+        \newcolumntype{E}{>{\collectcell\outbox}c<{\endcollectcell}}
+        \newcolumntype{V}{>{\collectcell\overlapbox}c<{\endcollectcell}}
+
+        \tl_new:N \l__nigorikana_unicode_codepoint_tl
+        \bool_new:N \l__nigorikana_outbox_grid_bool
+        \cs_new:Npn \__nigorikana_get_unicode_codepoint:n #1
+            {
+                \int_to_Hex:n { \int_eval:n { `#1 } }
+            }
+
+        \cs_new:Npn \__nigorikana_outbox_h:n #1
+            {
+                \group_begin:
+                \tl_set:Ne \l__nigorikana_unicode_codepoint_tl { \__nigorikana_get_unicode_codepoint:n { #1 } }
+                \noindent\Huge
+                \begin{tikzpicture}[baseline = (text.base)]
+                    \begin{scope}[overlay, yshift = -0.12zw, color = b_cyan]
+                        % \bool_if:NT \l__nigorikana_outbox_grid_bool
+                            {\draw[step=0.1zw, gray, thin] (-0.5zw, -0.5zw) grid (0.5zw, 0.5zw);}
+                        \node[draw = b_cyan, line~width = 0.4pt,
+                            minimum~width = 1zw, minimum~height = 1zw,
+                            inner~sep = 0pt] (box)
+                            at (0,0) {};
+                        \fill[green] (0,0) circle (1pt);
+                        \draw[line~width = 0.4pt] ([xshift=0.5zw]box.south~west) -- ++(0, 0.2zw);
+                        \draw[line~width = 0.4pt] ([xshift=0.5zw]box.north~west) -- ++(0, -0.2zw);
+                        \draw[line~width = 0.4pt] ([yshift=0.5zw]box.south~west) -- ++(0.2zw, 0);
+                        \draw[line~width = 0.4pt] ([yshift=0.5zw]box.south~east) -- ++(-0.2zw, 0);
+                    \end{scope}
+                    \fill[red] (box.north~east) circle (1pt);
+                    \fill[blue] (box.south~west) circle (1pt);
+                    \node[anchor = north~west, inner~sep = 0pt] (text)
+                        at (box.north~west) { #1 };
+                    \node[anchor = north, inner~ysep = 0.2zw, inner~xsep = 0pt, minimum~height = 0.3zw, yshift = 0.1zw]
+                        at (box.south) { {\scriptsize\ttfamily U+ \l__nigorikana_unicode_codepoint_tl } };
+                \end{tikzpicture}
+                \group_end:
+            }
+        \cs_new:Npn \__nigorikana_outbox_v:n #1
+            {
+                \group_begin:
+                \tl_set:Ne \l__nigorikana_unicode_codepoint_tl { \__nigorikana_get_unicode_codepoint:n { #1 } }
+                \noindent\Huge
+                \begin{tikzpicture}[baseline = (box.center)]
+                    \begin{scope}[overlay, yshift = 0zw, color = b_cyan]
+                        % \bool_if:NT \l__nigorikana_outbox_grid_bool
+                            {\draw[step=0.1zw, gray, thin] (-0.5zw, -0.5zw) grid (0.5zw, 0.5zw);}
+                        \node[draw = b_cyan, line~width = 0.4pt,
+                            minimum~width = 1zw, minimum~height = 1zw,
+                            inner~sep = 0pt] (box)
+                            at (0,0) {};
+                        \fill[green] (0,0) circle (1pt);
+                        \draw[line~width = 0.4pt] ([xshift=0.5zw]box.south~west) -- ++(0, 0.2zw);
+                        \draw[line~width = 0.4pt] ([xshift=0.5zw]box.north~west) -- ++(0, -0.2zw);
+                        \draw[line~width = 0.4pt] ([yshift=0.5zw]box.south~west) -- ++(0.2zw, 0);
+                        \draw[line~width = 0.4pt] ([yshift=0.5zw]box.south~east) -- ++(-0.2zw, 0);
+                    \end{scope}
+                    \fill[red] (box.north~east) circle (1pt);
+                    \fill[blue] (box.south~west) circle (1pt);
+                    \node[overlay, anchor = south~west, inner~sep = 0pt] (text)
+                        at (box.center) { #1 };
+                    \node[overlay, anchor = south~west, inner~ysep = 0.2zw, inner~xsep = 0pt, minimum~width = 0zw, yshift = -1.3zw]
+                        at (box.center) { \pbox<y>[1zw]{\scriptsize\ttfamily U+ \l__nigorikana_unicode_codepoint_tl } };
+                \end{tikzpicture}
+                \hbox to 0.3zw {}
+                \group_end:
+            }
+        \NewDocumentCommand { \outbox } { >{\TrimSpaces} s m }
+            {
+                \IfBooleanT{ #1 }{ \bool_set_true:N \l__nigorikana_outbox_grid_bool }
+                \tl_if_blank:nF { #2 }
+                    {
+                        \platex_if_direction_tate:TF
+                            { \exp_args:Ne \__nigorikana_outbox_v:n { #2 } }
+                            { \exp_args:Ne \__nigorikana_outbox_h:n { #2 } }
+                    }
+            }
+        \NewDocumentCommand { \showNigoriKana } { }
+            {
+                \begin{tabular}{EEEEE|EEEEE}
+                    あ & い & う & え & お & ア & イ & ウ & エ & オ \\
+                    ぁ & ぃ & ぅ & ぇ & ぉ & ァ & ィ & ゥ & ェ & ォ \\
+                    か & き & く & け & こ & カ & キ & ク & ケ & コ \\
+                    ゕ &    &    & ゖ &    & ヵ &    &    & ヶ &    \\
+                    さ & し & す & せ & そ & サ & シ & ス & セ & ソ \\
+                    た & ち & つ & て & と & タ & チ & ツ & テ & ト \\
+                       &    & っ &    &    &    &    & ッ &    &    \\
+                    な & に & ぬ & ね & の & ナ & ニ & ヌ & ネ & ノ \\
+                    は & ひ & ふ & へ & ほ & ハ & ヒ & フ & ヘ & ホ \\
+                    ま & み & む & め & も & マ & ミ & ム & メ & モ \\
+                    や &    & ゆ &    & よ & ヤ &    & ユ &    & ヨ \\
+                    ゃ &    & ゅ &    &ょ  & ャ &    & ュ &    &ョ  \\
+                    ら & り & る & れ & ろ & ラ & リ & ル & レ & ロ \\
+                    わ & ゐ &    & ゑ & を & ワ & ヰ &    & ヱ & ヲ \\
+                    ゎ &    &    &    &    & ヮ &    &    &    &    \\
+                    ん &    &    &    &    & ン &    &    &    &    \\
+                \end{tabular}
+            }
+        \NewDocumentCommand { \showNigoriKanaV } { }
+            {
+                \begin{tabular}<t>{EEEEE|EEEEE}
+                    あ & い & う & え & お & ア & イ & ウ & エ & オ \\
+                    ぁ & ぃ & ぅ & ぇ & ぉ & ァ & ィ & ゥ & ェ & ォ \\
+                    か & き & く & け & こ & カ & キ & ク & ケ & コ \\
+                    ゕ &    &    & ゖ &    & ヵ &    &    & ヶ &    \\
+                    さ & し & す & せ & そ & サ & シ & ス & セ & ソ \\
+                    た & ち & つ & て & と & タ & チ & ツ & テ & ト \\
+                       &    & っ &    &    &    &    & ッ &    &    \\
+                    な & に & ぬ & ね & の & ナ & ニ & ヌ & ネ & ノ \\
+                    は & ひ & ふ & へ & ほ & ハ & ヒ & フ & ヘ & ホ \\
+                    ま & み & む & め & も & マ & ミ & ム & メ & モ \\
+                    や &    & ゆ &    & よ & ヤ &    & ユ &    & ヨ \\
+                    ゃ &    & ゅ &    &ょ  & ャ &    & ュ &    &ョ  \\
+                    ら & り & る & れ & ろ & ラ & リ & ル & レ & ロ \\
+                    わ & ゐ &    & ゑ & を & ワ & ヰ &    & ヱ & ヲ \\
+                    ゎ &    &    &    &    & ヮ &    &    &    &    \\
+                    ん &    &    &    &    & ン &    &    &    &    \\
+                \end{tabular}
+            }
+
+        \box_new:N \l__nigorikana_first_box
+        \box_new:N \l__nigorikana_second_box
+        \dim_new:N \l__nigorikana_max_wd_dim
+        \cs_new_protected:Npn \__nigorikana_overlap_center:nn #1 #2
+        {
+            \group_begin:
+            \hbox_set:Nn \l__nigorikana_first_box  { \textcolor{ red  }{ #1 } }
+            \hbox_set:Nn \l__nigorikana_second_box { \textcolor{ blue }{ #2 } }
+            \dim_set:Nn \l__nigorikana_max_wd_dim
+                {
+                    \dim_max:nn { \box_wd:N \l__nigorikana_first_box } { \box_wd:N \l__nigorikana_second_box }
+                }
+            \hbox_to_wd:nn { \l__nigorikana_max_wd_dim }
+                {
+                    \hss
+                    \hbox_overlap_center:n { \box_use:N \l__nigorikana_first_box }
+                    \hbox_overlap_center:n { \box_use:N \l__nigorikana_second_box }
+                    \hss
+                }
+            \group_end:
+        }
+
+        \NewDocumentCommand{ \overlapbox }{ m }
+            {
+                \group_begin:
+                \tl_set:Ne \l_tmpa_tl { \noexpand\symbol { "\int_to_Hex:n { \int_eval:n { `#1 + 1 } } } }
+
+                \__nigorikana_overlap_center:nn { \l_tmpa_tl } { #1 }
+                \group_end:
+            }
+        \NewDocumentCommand { \showCompareKanaH } { }
+            {
+                \begin{tabular}{VVVVV|VVVVV}
+                    か & き & く & け & こ & カ & キ & ク & ケ & コ \\
+                    さ & し & す & せ & そ & サ & シ & ス & セ & ソ \\
+                    た & ち & つ & て & と & タ & チ & ツ & テ & ト \\
+                    は & ひ & ふ & へ & ほ & ハ & ヒ & フ & ヘ & ホ \\
+                \end{tabular}
+            }
+        \NewDocumentCommand { \showCompareKanaV } { }
+            {
+                \begin{tabular}<t>{VVVVV|VVVVV}
+                    か & き & く & け & こ & カ & キ & ク & ケ & コ \\
+                    さ & し & す & せ & そ & サ & シ & ス & セ & ソ \\
+                    た & ち & つ & て & と & タ & チ & ツ & テ & ト \\
+                    は & ひ & ふ & へ & ほ & ハ & ヒ & フ & ヘ & ホ \\
+                \end{tabular}
+            }
+
+    }
+
+\endinput

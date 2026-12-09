@@ -1,0 +1,573 @@
+(DIRECTION TATE)
+(VTITLE )
+(FAMILY UPRML-PUA TATE)
+(FACE F MRR)
+(CODINGSCHEME TEX KANJI TEXT)
+(DESIGNSIZE R 10.0)
+(CHECKSUM O 0)
+(CODESPACE
+    (CTRANGE H 3041 H 3096)
+    (CTRANGE H 30A1 H 30F6)
+    (CTRANGE H 220000 H 25E6E5)
+    )
+(MAPFONT D 0
+    (FONTNAME uprml-v)
+    (FONTCHECKSUM O 0)
+    (FONTAT R 1.0)
+    (FONTDSIZE R 10.0)
+    )
+(MAPFONT D 1
+    (FONTNAME uprml-v)
+    (FONTCHECKSUM O 0)
+    (FONTAT R nil)
+    (FONTDSIZE R 10.0)
+    )
+(TYPE D 0
+    (CHARWD R 1.0)
+    (CHARHT R 0.5)
+    (CHARDP R 0.5)
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR)
+        )
+    )
+(CHARACTER H 223041
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B0)
+        )
+    )
+(CHARACTER H 223042
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E082)
+        )
+    )
+(CHARACTER H 223043
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B1)
+        )
+    )
+(CHARACTER H 223044
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E083)
+        )
+    )
+(CHARACTER H 223045
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B2)
+        )
+    )
+(CHARACTER H 223047
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B3)
+        )
+    )
+(CHARACTER H 223048
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E084)
+        )
+    )
+(CHARACTER H 223049
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B4)
+        )
+    )
+(CHARACTER H 22304A
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E085)
+        )
+    )
+(CHARACTER H 223095
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B5)
+        )
+    )
+(CHARACTER H 24304B
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08C)
+        )
+    )
+(CHARACTER H 24304D
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08D)
+        )
+    )
+(CHARACTER H 24304F
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08E)
+        )
+    )
+(CHARACTER H 223096
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B6)
+        )
+    )
+(CHARACTER H 243051
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08F)
+        )
+    )
+(CHARACTER H 243053
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E090)
+        )
+    )
+(CHARACTER H 223063
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B7)
+        )
+    )
+(CHARACTER H 22306A
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09A)
+        )
+    )
+(CHARACTER H 22306B
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09B)
+        )
+    )
+(CHARACTER H 22306C
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09C)
+        )
+    )
+(CHARACTER H 22306D
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09D)
+        )
+    )
+(CHARACTER H 22306E
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09E)
+        )
+    )
+(CHARACTER H 22307E
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E09F)
+        )
+    )
+(CHARACTER H 22307F
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A0)
+        )
+    )
+(CHARACTER H 223080
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A1)
+        )
+    )
+(CHARACTER H 223081
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A2)
+        )
+    )
+(CHARACTER H 223082
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A3)
+        )
+    )
+(CHARACTER H 223083
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B8)
+        )
+    )
+(CHARACTER H 223084
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A4)
+        )
+    )
+(CHARACTER H 223085
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0B9)
+        )
+    )
+(CHARACTER H 223086
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A5)
+        )
+    )
+(CHARACTER H 223087
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BA)
+        )
+    )
+(CHARACTER H 223088
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A6)
+        )
+    )
+(CHARACTER H 223089
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A7)
+        )
+    )
+(CHARACTER H 22308A
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A8)
+        )
+    )
+(CHARACTER H 22308B
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0A9)
+        )
+    )
+(CHARACTER H 22308C
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AA)
+        )
+    )
+(CHARACTER H 22308D
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AB)
+        )
+    )
+(CHARACTER H 22308E
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BB)
+        )
+    )
+(CHARACTER H 22308F
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AC)
+        )
+    )
+(CHARACTER H 223090
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AD)
+        )
+    )
+(CHARACTER H 223091
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AE)
+        )
+    )
+(CHARACTER H 223092
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0AF)
+        )
+    )
+(CHARACTER H 223093
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E086)
+        )
+    )
+(CHARACTER H 2230A1
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CE)
+        )
+    )
+(CHARACTER H 2230A2
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E087)
+        )
+    )
+(CHARACTER H 2230A3
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CF)
+        )
+    )
+(CHARACTER H 2230A4
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E088)
+        )
+    )
+(CHARACTER H 2230A5
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D0)
+        )
+    )
+(CHARACTER H 2230A7
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D1)
+        )
+    )
+(CHARACTER H 2230A8
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E089)
+        )
+    )
+(CHARACTER H 2230A9
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D2)
+        )
+    )
+(CHARACTER H 2230AA
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08A)
+        )
+    )
+(CHARACTER H 2230F5
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D3)
+        )
+    )
+(CHARACTER H 2430AB
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E091)
+        )
+    )
+(CHARACTER H 2430AD
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E092)
+        )
+    )
+(CHARACTER H 2430AF
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E093)
+        )
+    )
+(CHARACTER H 2230F6
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D4)
+        )
+    )
+(CHARACTER H 2430B1
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E094)
+        )
+    )
+(CHARACTER H 2430B3
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E095)
+        )
+    )
+(CHARACTER H 2430BB
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E096)
+        )
+    )
+(CHARACTER H 2230C3
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D5)
+        )
+    )
+(CHARACTER H 2430C4
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E097)
+        )
+    )
+(CHARACTER H 2430C8
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E098)
+        )
+    )
+(CHARACTER H 2230CA
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BC)
+        )
+    )
+(CHARACTER H 2230CB
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BD)
+        )
+    )
+(CHARACTER H 2230CC
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BE)
+        )
+    )
+(CHARACTER H 2230CD
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0BF)
+        )
+    )
+(CHARACTER H 2230CE
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C0)
+        )
+    )
+(CHARACTER H 2431F7
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E099)
+        )
+    )
+(CHARACTER H 2230DE
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C1)
+        )
+    )
+(CHARACTER H 2230DF
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C2)
+        )
+    )
+(CHARACTER H 2230E0
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C3)
+        )
+    )
+(CHARACTER H 2230E1
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C4)
+        )
+    )
+(CHARACTER H 2230E2
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C5)
+        )
+    )
+(CHARACTER H 2230E3
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D6)
+        )
+    )
+(CHARACTER H 2230E4
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C6)
+        )
+    )
+(CHARACTER H 2230E5
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D7)
+        )
+    )
+(CHARACTER H 2230E6
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C7)
+        )
+    )
+(CHARACTER H 2230E7
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D8)
+        )
+    )
+(CHARACTER H 2230E8
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C8)
+        )
+    )
+(CHARACTER H 2230E9
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0C9)
+        )
+    )
+(CHARACTER H 2230EA
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CA)
+        )
+    )
+(CHARACTER H 2230EB
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CB)
+        )
+    )
+(CHARACTER H 2230EC
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CC)
+        )
+    )
+(CHARACTER H 2230ED
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0CD)
+        )
+    )
+(CHARACTER H 2230EE
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0D9)
+        )
+    )
+(CHARACTER H 2230F3
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E08B)
+        )
+    )
+(CHARACTER H 2230FB
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0DA)
+        )
+    )
+(CHARACTER H 2230FC
+    (MAP
+        (SELECTFONT D 0)
+        (SETCHAR H E0DB)
+        )
+    )

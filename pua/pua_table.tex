@@ -1,0 +1,16 @@
+\RequirePackage{plautopatch}
+\documentclass[uplatex, dvipdfmx]{jsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[test]{../nigorikana}
+\usepackage[haranoaji,noalphabet, unicode]{pxchfon}
+\setminchofont{GenEiChikugoMin3-R.ttf}
+\DeclareFontFamily{JY2}{genei}{}
+\DeclareFontShape{JY2}{genei}{m}{n}{}{ <-> rml }
+\AtBeginDvi{
+  \special{pdf:mapline rml unicode GenEiChikugoMin3-R.ttf -l jp90}
+}
+\begin{document}
+
+
+
+\end{document}

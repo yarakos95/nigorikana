@@ -1,0 +1,30 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "mkvf_latex",
+            "command": "bash",
+            "args": [ "convert.sh" ]
+        },
+        {
+            "name": "uplatex2pdf",
+            "command": "latexmk",
+            "args": [ "-f", "%DOC%" ]
+        },
+        {
+            "name": "delete_dvi",
+            "command": "rm",
+            "args": [ "%DOCFILE%.dvi" ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "make vf and uplatex",
+            "tools": [ "mkvf_latex", "uplatex2pdf", "delete_dvi" ]
+        },
+        {
+            "name": "only upLaTeX",
+            "tools": [ "uplatex2pdf" ]
+        }
+    ],
+    "latex-workshop.latex.autoClean.run": "never",
+}
